@@ -1,0 +1,18 @@
+{
+  "name": "@aether/ui",
+  "version": "0.0.1",
+  "private": true,
+  "description": "UI schema primitives and utilities.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": { "@aether/source": "./src/index.ts", "types": "./dist/index.d.mts", "default": "./dist/index.mjs" },
+    "./schema": { "@aether/source": "./src/schema/index.ts", "types": "./dist/schema.d.mts", "default": "./dist/schema.mjs" },
+    "./primitives": { "@aether/source": "./src/primitives/index.ts", "types": "./dist/primitives.d.mts", "default": "./dist/primitives.mjs" }
+  },
+  "scripts": { "build": "tsdown", "typecheck": "tsc --noEmit" },
+  "dependencies": { "@aether/contracts": "workspace:*" },
+  "devDependencies": { "@aether/typescript-config": "*", "typescript": "^5.8.0" },
+  "aether": { "kind": "package", "tier": "ui", "summary": "UI schema primitives." }
+}

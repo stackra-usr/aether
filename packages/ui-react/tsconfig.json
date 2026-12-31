@@ -1,0 +1,4 @@
+{
+  "extends": "@aether/typescript-config/library",
+  "compilerOptions": { "jsx": "react-jsx" }
+}
