@@ -1,50 +1,34 @@
 # @aether/contracts
 
-TypeScript contracts. All types that lower to Artery.
+TypeScript contracts. Ports, types, and enums that lower to Artery.
+
+## Ports
+
+| Port | Artery | Purpose |
+|------|--------|---------|
+| `Clock` | — | Time |
+| `Logger` | `artery.diagnostics` | Logging |
+| `Cache` | `artery.cache` | Caching |
+| `Queue` | `artery.queue` | Job queue |
+| `Storage` | `artery.media` | File storage |
+| `Ai` | `artery.ai` | AI generation |
+| `Auth` | `artery.login` | Authentication |
 
 ## Usage
 
 ```ts
-import type { Page, Rule, SchemaNode } from "@aether/contracts";
-import type { Cache } from "@aether/contracts/cache";
-import type { Model, Prompt } from "@aether/contracts/ai";
-import type { Auth, User } from "@aether/contracts/auth";
+import { Port, Clock, Logger, Cache, Ai } from "@aether/contracts";
+import type { SchemaNode, Result } from "@aether/contracts";
+import { ok, err, HttpMethod } from "@aether/contracts";
+
+class MyCache extends Cache {
+  async get<T>(key: string): Promise<T | null> { ... }
+  async set<T>(key: string, value: T): Promise<void> { ... }
+}
 ```
-
-## Contracts
-
-| Module | Artery | Types |
-|--------|--------|-------|
-| `core` | — | `Page`, `Rule`, `Query`, `Widget`, `SchemaNode`, `Result` |
-| `ai` | `artery.ai` | `Prompt`, `TextResult`, `Model` |
-| `cache` | `artery.cache` | `Cache` |
-| `queue` | `artery.queue` | `Queue`, `Job` |
-| `auth` | `artery.login` | `Auth`, `User`, `Session` |
-| `telescope` | `artery.telescope` | `Telescope`, `Entry` |
-| `storage` | `artery.media` | `Storage`, `File` |
-| `i18n` | `artery.i18n` | `I18n` |
-| `events` | `artery` | `Events` |
-| `features` | `artery.flags` | `Features` |
 
 ## How it works
 
-1. User writes TypeScript using contract types
+1. User extends ports or uses types
 2. Compiler lowers to Artery Blood
 3. Artery provides the runtime
-
-```ts
-// TypeScript
-const page: Page = {
-  route: "/",
-  intent: "Home",
-  view: () => ({ type: "text", props: { value: "Hello" } }),
-};
-```
-
-```blood
-// Artery (compiled)
-@artery.get(path: "/")
-fn home() -> artery.Response {
-    artery.ok(artery.html("Hello"))
-}
-```
