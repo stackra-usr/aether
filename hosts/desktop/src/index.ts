@@ -2,37 +2,31 @@
  * Desktop host renderer.
  * Renders schema trees in a native window.
  */
-import type { IRSchema } from "@aether/ir";
+import type { SchemaNode } from "@aether/core";
+import { renderToHtml } from "@aether/host-web";
 
-/** Window options. */
 export interface WindowOptions {
-  /** Window title. */
   title: string;
-  /** Window width. */
   width: number;
-  /** Window height. */
   height: number;
 }
 
 /**
  * Create a desktop window.
- * @param options - Window options.
  */
 export function createWindow(options: WindowOptions): void {
-  console.log(`Creating window: ${options.title} (${options.width}x${options.height})`);
+  console.log(`Window: ${options.title} (${options.width}x${options.height})`);
 }
 
 /**
  * Render a schema tree.
- * @param schema - Schema IR node.
  */
-export function render(schema: IRSchema): void {
-  console.log(`Rendering schema: ${schema.schemaType}`);
+export function render(schema: SchemaNode): string {
+  return renderToHtml(schema);
 }
 
 /**
  * Start the desktop host.
- * @param options - Window options.
  */
 export function start(options: WindowOptions): void {
   createWindow(options);
