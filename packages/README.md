@@ -4,5 +4,10 @@ Framework packages.
 
 | Package | Purpose |
 |---------|---------|
-| `core/` | `@aether/core` — `define.*`, Result, SchemaNode |
-| `tooling/` | Shared configs for TypeScript, oxlint, vitest |
+| `core/` | `define.*`, Result, SchemaNode |
+| `env/` | Environment variable access |
+| `errors/` | Error types |
+| `logging/` | Logging utilities |
+| `config/` | Configuration loading |
+| `validation/` | Validation utilities |
+| `tooling/` | Shared configs |
