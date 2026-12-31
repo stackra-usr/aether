@@ -1,3 +1,10 @@
 export type { SchemaNode } from "./schema.type";
 export type { Result } from "./result.type";
 export { ok, err } from "./result.type";
+export type { Actor } from "./actor.type";
+export type { Email } from "./email.type";
+export { email } from "./email.type";
+export type { Url } from "./url.type";
+export { url } from "./url.type";
+export type { PublicId } from "./public-id.type";
+export { publicId } from "./public-id.type";
