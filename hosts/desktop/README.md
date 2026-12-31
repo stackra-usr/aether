@@ -1,3 +1,5 @@
 # @aether/host-desktop
 
-Thin desktop host. Renders schema trees. No product logic.
+Desktop host. Renders schema trees in a native window.
+
+No product logic. Receives schema from the backend and renders it.

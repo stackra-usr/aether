@@ -1,3 +1,5 @@
 # @aether/host-web
 
-Thin web host. Renders schema trees. No product logic.
+Web host. Renders schema trees in the browser.
+
+No product logic. Receives schema from the backend and renders it.

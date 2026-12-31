@@ -1,3 +1,5 @@
 # @aether/host-mobile
 
-Thin mobile host. Renders schema trees. No product logic.
+Mobile host. Renders schema trees on iOS and Android.
+
+No product logic. Receives schema from the backend and renders it.
