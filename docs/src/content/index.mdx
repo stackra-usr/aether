@@ -1,0 +1,36 @@
+---
+title: Aether
+description: Write TypeScript. Ship native.
+---
+
+# Aether
+
+Write TypeScript. Ship native. One source. Thin hosts. No JavaScript runtime.
+
+## Quick start
+
+```bash
+aether new my-app
+cd my-app
+aether dev
+```
+
+## What it is
+
+Aether is a TypeScript framework that lowers to Blood. Authors write `define.*` calls. Hosts only render. No JavaScript in the shipped runtime.
+
+## Features
+
+- **Server-driven UI** — Backend owns every route, page, and component
+- **One source** — Same code runs on web, desktop, and mobile
+- **Zero JS runtime** — Compiles to Blood
+- **Thin hosts** — Hosts only render, no product logic
+
+## Packages
+
+| Package | Purpose |
+|---------|---------|
+| `@aether/core` | `define.*`, Result, SchemaNode |
+| `@aether/compiler` | TypeScript to Blood |
+| `@aether/host-web` | Web renderer |
+| `@aether/cli` | CLI commands |

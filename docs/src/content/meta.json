@@ -1,0 +1,21 @@
+{
+  "title": "Aether",
+  "pages": [
+    "index",
+    "---Getting Started---",
+    "proposal",
+    "architecture",
+    "authoring",
+    "---Guides---",
+    "cli",
+    "scaling",
+    "deployment",
+    "---Reference---",
+    "schema-primitives",
+    "structure",
+    "decisions",
+    "---Planning---",
+    "master-plan",
+    "dx"
+  ]
+}
