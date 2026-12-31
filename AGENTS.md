@@ -8,10 +8,10 @@ Aether is a TypeScript framework that lowers to Blood. Authors write `define.*` 
 
 ## Rules
 
-1. **Framework packages live here.** `@aether/core`, hosts, tooling. User code lives in the starter or a project.
-2. **`define.*` is the only authoring surface.** Rules, pages, queries, views. No other patterns.
+1. **Framework packages live here.** `@aether/core`, hosts, tooling. User code lives in the starter.
+2. **`define.*` is the only authoring surface.** Rules, pages, queries, views.
 3. **Hosts contain no product logic.** They render schema trees. Nothing else.
-4. **No JavaScript runtime.** Authoring is TypeScript. Output is Blood. Shipped binaries have no JS engine.
+4. **No JavaScript runtime.** Authoring is TypeScript. Output is Blood.
 5. **Server-driven UI.** Backend owns every route, page, component. Hosts only render.
 6. **One source, many targets.** Same `define.*` code runs on web, desktop, mobile.
 
@@ -42,21 +42,6 @@ export const ShippingRule = define.rule({
     return ok(subtotalCents >= threshold ? 0 : fee);
   },
 });
-
-export const QuotePage = define.page({
-  route: "/quote",
-  intent: "Show a shipping quote.",
-  view() {
-    return {
-      type: "column",
-      children: [
-        { type: "text", props: { value: "Shipping" } },
-        { type: "text-input", props: { name: "subtotal" } },
-        { type: "button", props: { label: "Get quote" } },
-      ],
-    };
-  },
-});
 ```
 
 ## Commands
@@ -66,6 +51,7 @@ pnpm install
 pnpm typecheck
 pnpm build
 pnpm test
+pnpm lint
 ```
 
 ## Docs
