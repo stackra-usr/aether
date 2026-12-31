@@ -14,8 +14,37 @@ Framework packages.
 | `validation/` | `isEmail`, `required`, `length`, `range` |
 | `events/` | `createEventBus`, `events` |
 | `i18n/` | `createI18n`, `i18n` |
+| `support/` | `id`, `sleep`, `debounce`, `groupBy` |
+| `transport/` | `get`, `post`, `request` |
+
+## Runtime
+
+| Package | Exports |
+|---------|---------|
 | `cache/` | `createCache`, `cache` |
+| `queue/` | `createQueue`, `queue` |
+| `scheduler/` | `createScheduler`, `scheduler` |
 | `features/` | `createFeatures`, `features` |
+
+## Data
+
+| Package | Exports |
+|---------|---------|
+| `storage/` | `createStorage`, `storage` |
+| `search/` | `createSearchIndex` |
+
+## State
+
+| Package | Exports |
+|---------|---------|
+| `settings/` | `createSettings`, `settings` |
+| `theming/` | `createTheming`, `theming`, `lightTheme`, `darkTheme` |
+
+## Communication
+
+| Package | Exports |
+|---------|---------|
+| `notifications/` | `createNotifications`, `notifications` |
 
 ## Compiler
 
@@ -23,7 +52,7 @@ Framework packages.
 |---------|---------|
 | `ir/` | `serialize`, `deserialize`, `IR_*` types |
 | `compiler/` | `compile`, `buildIR`, `lower` |
-| `cli/` | `commands` (new, dev, build, add) |
+| `cli/` | `commands` |
 
 ## Tooling
 
