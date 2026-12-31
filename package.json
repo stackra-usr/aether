@@ -20,11 +20,14 @@
     "test": "turbo run test",
     "typecheck": "turbo run typecheck",
     "lint": "turbo run lint",
-    "clean": "turbo run clean && rm -rf node_modules"
+    "lint:fix": "turbo run lint -- --fix",
+    "format": "turbo run format",
+    "format:check": "turbo run format:check",
+    "clean": "turbo run clean && rm -rf node_modules .turbo",
+    "check": "pnpm typecheck && pnpm lint && pnpm test"
   },
   "devDependencies": {
-    "@types/node": "catalog:",
-    "turbo": "catalog:",
-    "typescript": "catalog:"
+    "turbo": "^2.5.0",
+    "typescript": "^5.8.0"
   }
 }
