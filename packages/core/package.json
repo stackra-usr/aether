@@ -1,0 +1,11 @@
+{
+  "name": "@aether/core",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Aether authoring surface.",
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "files": ["src"],
+  "license": "MIT",
+  "author": "Aether"
+}

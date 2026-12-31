@@ -1,0 +1,13 @@
+{
+  "name": "@aether/host-web",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Thin web host.",
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "dependencies": {
+    "@aether/core": "workspace:*"
+  },
+  "license": "MIT",
+  "author": "Aether"
+}
