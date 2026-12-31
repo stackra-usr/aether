@@ -1,0 +1,14 @@
+{
+  "name": "@aether/cli",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Aether CLI.",
+  "license": "MIT",
+  "type": "module",
+  "bin": { "aether": "./src/index.ts" },
+  "exports": { ".": { "@aether/source": "./src/index.ts", "types": "./dist/index.d.mts", "default": "./dist/index.mjs" } },
+  "scripts": { "build": "tsdown", "typecheck": "tsc --noEmit" },
+  "dependencies": { "@aether/compiler": "workspace:*" },
+  "devDependencies": { "@aether/typescript-config": "*", "typescript": "^5.8.0" },
+  "aether": { "kind": "package", "tier": "cli", "summary": "Aether CLI." }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "@aether/compiler",
+  "version": "0.0.1",
+  "private": true,
+  "description": "TypeScript to Artery compiler.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": { ".": { "@aether/source": "./src/index.ts", "types": "./dist/index.d.mts", "default": "./dist/index.mjs" } },
+  "scripts": { "build": "tsdown", "typecheck": "tsc --noEmit" },
+  "dependencies": { "@aether/contracts": "workspace:*" },
+  "devDependencies": { "@aether/typescript-config": "*", "typescript": "^5.8.0" },
+  "aether": { "kind": "package", "tier": "compiler", "summary": "TypeScript to Artery compiler." }
+}
