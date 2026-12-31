@@ -1,5 +1,9 @@
 # @aether/host-web
 
-Web host. Renders schema trees in the browser.
+Web host renderer.
 
-No product logic. Receives schema from the backend and renders it.
+```ts
+import { render, start } from "@aether/host-web";
+
+start({ target: "app", route: "/" });
+```

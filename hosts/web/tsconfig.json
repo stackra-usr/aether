@@ -1,4 +1,1 @@
-{
-  "extends": "@aether/typescript-config/vite",
-  "include": ["src"]
-}
+{ "extends": "@aether/typescript-config/library" }

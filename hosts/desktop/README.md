@@ -1,5 +1,9 @@
 # @aether/host-desktop
 
-Desktop host. Renders schema trees in a native window.
+Desktop host renderer.
 
-No product logic. Receives schema from the backend and renders it.
+```ts
+import { start } from "@aether/host-desktop";
+
+start({ title: "Example", width: 1280, height: 800 });
+```
