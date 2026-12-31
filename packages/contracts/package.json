@@ -1,0 +1,21 @@
+{
+  "name": "@aether/contracts",
+  "version": "0.0.1",
+  "private": true,
+  "description": "TypeScript contracts. All types that lower to Artery.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": { "@aether/source": "./src/index.ts", "types": "./dist/index.d.mts", "default": "./dist/index.mjs" },
+    "./core": { "@aether/source": "./src/core/index.ts", "types": "./dist/core.d.mts", "default": "./dist/core.mjs" },
+    "./ai": { "@aether/source": "./src/ai/index.ts", "types": "./dist/ai.d.mts", "default": "./dist/ai.mjs" },
+    "./cache": { "@aether/source": "./src/cache/index.ts", "types": "./dist/cache.d.mts", "default": "./dist/cache.mjs" },
+    "./queue": { "@aether/source": "./src/queue/index.ts", "types": "./dist/queue.d.mts", "default": "./dist/queue.mjs" },
+    "./auth": { "@aether/source": "./src/auth/index.ts", "types": "./dist/auth.d.mts", "default": "./dist/auth.mjs" },
+    "./telescope": { "@aether/source": "./src/telescope/index.ts", "types": "./dist/telescope.d.mts", "default": "./dist/telescope.mjs" }
+  },
+  "scripts": { "build": "tsdown", "typecheck": "tsc --noEmit" },
+  "devDependencies": { "@aether/typescript-config": "*", "typescript": "^5.8.0" },
+  "aether": { "kind": "contracts", "tier": "foundation", "summary": "TypeScript contracts. Lowers to Artery." }
+}

@@ -1,49 +1,33 @@
 # Packages
 
-Aether packages. All lower to Artery Blood.
+## Contracts
 
-## Foundation
+`@aether/contracts` — TypeScript types that lower to Artery.
 
-| Aether | Artery | Exports |
-|--------|--------|---------|
-| `core/` | — | `define.*`, `Result`, `SchemaNode` |
-| `env/` | — | `env`, `envNumber`, `envBool`, `secret` |
-| `errors/` | `artery` | `AetherError`, `ValidationError` |
-| `logging/` | `artery.diagnostics` | `logger` |
-| `config/` | `artery.config` | `loadAppConfig` |
-| `validation/` | `artery` | `isEmail`, `required` |
-| `events/` | `artery` | `events` |
-| `i18n/` | `artery.i18n` | `i18n` |
-| `support/` | — | `id`, `sleep`, `debounce` |
-| `transport/` | `artery.http` | `get`, `post` |
+| Module | Artery | Types |
+|--------|--------|-------|
+| `core` | — | `Page`, `Rule`, `Query`, `Widget`, `SchemaNode` |
+| `ai` | `artery.ai` | `Prompt`, `TextResult`, `Model` |
+| `cache` | `artery.cache` | `Cache` |
+| `queue` | `artery.queue` | `Queue`, `Job` |
+| `auth` | `artery.login` | `Auth`, `User`, `Session` |
+| `telescope` | `artery.telescope` | `Telescope`, `Entry` |
+| `storage` | `artery.media` | `Storage`, `File` |
+| `i18n` | `artery.i18n` | `I18n` |
+| `events` | `artery` | `Events` |
+| `features` | `artery.flags` | `Features` |
 
-## Runtime
-
-| Aether | Artery | Exports |
-|--------|--------|---------|
-| `cache/` | `artery.cache` | `cache` |
-| `queue/` | `artery.queue` | `queue` |
-| `scheduler/` | `artery.cron` | `scheduler` |
-| `features/` | `artery.flags` | `features` |
-
-## Data
-
-| Aether | Artery | Exports |
-|--------|--------|---------|
-| `storage/` | `artery.media` | `storage` |
-| `search/` | — | `createSearchIndex` |
-
-## AI & Observability
-
-| Aether | Artery | Exports |
-|--------|--------|---------|
-| `ai/` | `artery.ai` | `generateText`, `streamText` |
-| `telescope/` | `artery.telescope` | `record`, `query`, `stats` |
-
-## Compiler
+## Tooling
 
 | Package | Purpose |
 |---------|---------|
-| `ir/` | Intermediate representation |
-| `compiler/` | TS → Artery Blood |
-| `cli/` | CLI commands |
+| `tooling/typescript/` | tsconfig presets |
+| `tooling/oxlint/` | lint presets |
+| `tooling/vitest/` | test presets |
+
+## How it works
+
+1. User imports types from `@aether/contracts`
+2. User writes TypeScript using those types
+3. Compiler lowers to Artery Blood
+4. Artery provides the runtime

@@ -1,4 +1,0 @@
-{
-  "extends": "@aether/typescript-config/library",
-  "include": ["src"]
-}
