@@ -1,0 +1,43 @@
+---
+description: Aether framework rules
+globs: ["**/*.ts", "**/*.tsx"]
+---
+
+# Aether
+
+TypeScript authoring surface that lowers to Artery (Blood).
+
+## Rules
+
+1. Import types from `@aether/contracts`
+2. Use `env()`, `envNumber()`, `envBool()`, `secret()` for environment
+3. Use primitives from `@aether/ui` for schema building
+4. Ports extend `Port` base class
+5. No runtime implementations — types lower to Artery
+
+## Imports
+
+```ts
+import { env, secret, Port, Cache, Logger } from "@aether/contracts";
+import { column, heading, text, button } from "@aether/ui";
+import type { SchemaNode, Result } from "@aether/contracts";
+```
+
+## Schema
+
+```ts
+const schema = column(
+  heading("Title"),
+  text("Content"),
+  button("Action", "action", "primary"),
+);
+```
+
+## Ports
+
+```ts
+class MyCache extends Cache {
+  async get<T>(key: string): Promise<T | null> { ... }
+  async set<T>(key: string, value: T): Promise<void> { ... }
+}
+```

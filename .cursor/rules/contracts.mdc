@@ -1,0 +1,26 @@
+---
+description: Contracts package rules
+globs: ["packages/contracts/**/*.ts"]
+---
+
+# Contracts
+
+The vocabulary. All types lower to Artery.
+
+## Structure
+
+```
+src/core/
+├── bases/      Port, Enum
+├── ports/      Clock, Logger, Cache, Queue, etc.
+├── types/      SchemaNode, Result, Actor, etc.
+├── enums/      HttpMethod, Risk, Target, etc.
+└── functions/  env, secret, envNumber, envBool
+```
+
+## Adding a port
+
+1. Create `src/core/ports/name.port.ts`
+2. Extend `Port` base class
+3. Export from `src/core/ports/index.ts`
+4. Document Artery mapping in README

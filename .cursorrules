@@ -1,0 +1,9 @@
+# Aether
+
+TypeScript authoring surface that lowers to Artery (Blood).
+
+- Import from `@aether/contracts` for types, ports, env functions
+- Import from `@aether/ui` for schema primitives
+- No runtime implementations — compiler lowers to Artery
+- Use `env()`, `secret()` for environment variables
+- Ports extend `Port` base class

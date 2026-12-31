@@ -1,0 +1,21 @@
+---
+description: UI package rules
+globs: ["packages/ui/**/*.ts", "packages/ui-*/**/*.tsx"]
+---
+
+# UI
+
+Schema primitives and renderers.
+
+## Packages
+
+- `@aether/ui` — primitives and types
+- `@aether/ui-react` — React renderer
+- `@aether/ui-native` — React Native renderer
+
+## Adding a primitive
+
+1. Add type to `src/schema/index.ts`
+2. Add builder to `src/primitives/index.ts`
+3. Add renderer to `ui-react/src/index.tsx`
+4. Add renderer to `ui-native/src/index.tsx`
