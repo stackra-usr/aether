@@ -1,0 +1,30 @@
+{
+  "name": "aether",
+  "version": "0.0.1",
+  "private": true,
+  "description": "TypeScript framework that compiles to Blood. Fully server-driven UI.",
+  "license": "MIT",
+  "author": "stackra-usr",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/stackra-usr/aether.git"
+  },
+  "type": "module",
+  "packageManager": "pnpm@10.34.10",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "test": "turbo run test",
+    "typecheck": "turbo run typecheck",
+    "lint": "turbo run lint",
+    "clean": "turbo run clean && rm -rf node_modules"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "turbo": "catalog:",
+    "typescript": "catalog:"
+  }
+}
