@@ -1,0 +1,13 @@
+{
+  "name": "@aether/telescope",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Observability. Lowers to artery.telescope.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": { ".": { "@aether/source": "./src/index.ts", "types": "./dist/index.d.mts", "default": "./dist/index.mjs" } },
+  "scripts": { "build": "tsdown", "typecheck": "tsc --noEmit" },
+  "devDependencies": { "@aether/typescript-config": "*", "typescript": "^5.8.0" },
+  "aether": { "kind": "package", "tier": "observability", "category": "telescope", "summary": "Observability. Lowers to artery.telescope.", "artery": "artery.telescope" }
+}

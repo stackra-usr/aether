@@ -1,11 +1,13 @@
 /**
- * TypeScript to Blood compiler.
+ * TypeScript to Artery compiler.
+ * Lowers define.* calls to Artery Blood code.
  */
 import type { IRApp, IRPage, IRRule, IRSchema } from "@aether/ir";
 
 export interface CompilerOptions {
-  target: "blood" | "wasm";
+  /** Output directory. */
   outDir: string;
+  /** Source maps. */
   sourceMaps: boolean;
 }
 
@@ -22,7 +24,7 @@ export interface Diagnostic {
 }
 
 /**
- * Compile TypeScript to Blood.
+ * Compile TypeScript to Artery Blood.
  */
 export function compile(entry: string, options: CompilerOptions): CompilerResult {
   const ir = buildIR(entry);
@@ -48,24 +50,45 @@ export function buildIR(entry: string): IRApp {
 }
 
 /**
- * Lower IR to Blood.
+ * Lower IR to Artery Blood.
  */
 export function lower(ir: IRApp | IRPage | IRRule): string {
   if (ir.type === "app") {
-    return `// Blood app: ${ir.name}\nfn main() {\n  // targets: ${ir.targets.join(", ")}\n}\n`;
+    return `// Artery app: ${ir.name}
+use artery.app
+
+fn main() {
+    artery.app.run()
+}
+`;
   }
   if (ir.type === "page") {
-    return `// Blood page: ${ir.route}\nfn render_${ir.id}() {\n  // ${ir.intent}\n}\n`;
+    return `// Artery page: ${ir.route}
+use artery
+
+@artery.get(path: "${ir.route}")
+fn ${ir.id}() -> artery.Response {
+    // ${ir.intent}
+    artery.ok(artery.html(""))
+}
+`;
   }
   if (ir.type === "rule") {
-    return `// Blood rule: ${ir.id}\nfn run_${ir.id}(input: ${ir.inputType}) -> ${ir.outputType} {\n  // ${ir.intent}\n}\n`;
+    return `// Artery rule: ${ir.id}
+use artery
+
+fn ${ir.id}(input: ${ir.inputType}) -> artery.Result<${ir.outputType}> {
+    // ${ir.intent}
+    artery.ok(input)
+}
+`;
   }
   return `// Unknown IR type\n`;
 }
 
 /**
- * Lower schema to Blood.
+ * Lower schema to Artery.
  */
 export function lowerSchema(schema: IRSchema): string {
-  return `schema("${schema.schemaType}", ${JSON.stringify(schema.props)})`;
+  return `artery.schema("${schema.schemaType}", ${JSON.stringify(schema.props)})`;
 }

@@ -1,63 +1,49 @@
 # Packages
 
-Framework packages.
+Aether packages. All lower to Artery Blood.
 
 ## Foundation
 
-| Package | Exports |
-|---------|---------|
-| `core/` | `define.*`, `Result`, `SchemaNode`, `ok`, `err` |
-| `env/` | `env`, `envNumber`, `envBool`, `secret` |
-| `errors/` | `AetherError`, `ValidationError`, `NotFoundError` |
-| `logging/` | `createLogger`, `logger` |
-| `config/` | `loadAppConfig`, `isProduction` |
-| `validation/` | `isEmail`, `required`, `length`, `range` |
-| `events/` | `createEventBus`, `events` |
-| `i18n/` | `createI18n`, `i18n` |
-| `support/` | `id`, `sleep`, `debounce`, `groupBy` |
-| `transport/` | `get`, `post`, `request` |
+| Aether | Artery | Exports |
+|--------|--------|---------|
+| `core/` | — | `define.*`, `Result`, `SchemaNode` |
+| `env/` | — | `env`, `envNumber`, `envBool`, `secret` |
+| `errors/` | `artery` | `AetherError`, `ValidationError` |
+| `logging/` | `artery.diagnostics` | `logger` |
+| `config/` | `artery.config` | `loadAppConfig` |
+| `validation/` | `artery` | `isEmail`, `required` |
+| `events/` | `artery` | `events` |
+| `i18n/` | `artery.i18n` | `i18n` |
+| `support/` | — | `id`, `sleep`, `debounce` |
+| `transport/` | `artery.http` | `get`, `post` |
 
 ## Runtime
 
-| Package | Exports |
-|---------|---------|
-| `cache/` | `createCache`, `cache` |
-| `queue/` | `createQueue`, `queue` |
-| `scheduler/` | `createScheduler`, `scheduler` |
-| `features/` | `createFeatures`, `features` |
+| Aether | Artery | Exports |
+|--------|--------|---------|
+| `cache/` | `artery.cache` | `cache` |
+| `queue/` | `artery.queue` | `queue` |
+| `scheduler/` | `artery.cron` | `scheduler` |
+| `features/` | `artery.flags` | `features` |
 
 ## Data
 
-| Package | Exports |
-|---------|---------|
-| `storage/` | `createStorage`, `storage` |
-| `search/` | `createSearchIndex` |
+| Aether | Artery | Exports |
+|--------|--------|---------|
+| `storage/` | `artery.media` | `storage` |
+| `search/` | — | `createSearchIndex` |
 
-## State
+## AI & Observability
 
-| Package | Exports |
-|---------|---------|
-| `settings/` | `createSettings`, `settings` |
-| `theming/` | `createTheming`, `theming`, `lightTheme`, `darkTheme` |
-
-## Communication
-
-| Package | Exports |
-|---------|---------|
-| `notifications/` | `createNotifications`, `notifications` |
+| Aether | Artery | Exports |
+|--------|--------|---------|
+| `ai/` | `artery.ai` | `generateText`, `streamText` |
+| `telescope/` | `artery.telescope` | `record`, `query`, `stats` |
 
 ## Compiler
 
-| Package | Exports |
-|---------|---------|
-| `ir/` | `serialize`, `deserialize`, `IR_*` types |
-| `compiler/` | `compile`, `buildIR`, `lower` |
-| `cli/` | `commands` |
-
-## Tooling
-
 | Package | Purpose |
 |---------|---------|
-| `tooling/typescript/` | tsconfig presets |
-| `tooling/oxlint/` | lint presets |
-| `tooling/vitest/` | test presets |
+| `ir/` | Intermediate representation |
+| `compiler/` | TS → Artery Blood |
+| `cli/` | CLI commands |

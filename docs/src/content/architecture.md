@@ -1,37 +1,74 @@
 # Architecture
 
-## Server-driven UI
+Aether is the TypeScript authoring surface. Artery is the Blood runtime.
 
-The backend owns every route, page, component, and rule. Hosts only render.
-
-```
-Backend                          Host
-───────                          ────
-define.page  ──schema──▶  render(node)
-define.rule  ──result──▶  display
-define.query ──data────▶  bind
-```
-
-## Packages
-
-| Package | Role |
-|---------|------|
-| `@aether/core` | `define.*`, `Result`, `SchemaNode` |
-| `@aether/host-web` | Thin web renderer |
-| `@aether/host-desktop` | Thin desktop renderer |
-| `@aether/host-mobile` | Thin mobile renderer |
-
-## One source, many targets
+## Layers
 
 ```
-packages/example/          apps/example/
-├── quote.page.ts    ──▶   web
-├── shipping.rule.ts ──▶   desktop
-└── ...              ──▶   mobile
+TypeScript (define.*)
+        │
+        ▼
+   Aether compiler
+        │
+        ▼
+   Artery (Blood)
+        │
+        ▼
+   Native binary
 ```
 
-The same `define.*` code runs on every host. Hosts contain no product logic.
+## What Aether owns
 
-## Zero JavaScript runtime
+| Layer | Purpose |
+|-------|---------|
+| `define.*` | Authoring surface |
+| Compiler | TS → Artery lowering |
+| Hosts | Thin renderers |
+| Types | TypeScript definitions |
 
-Authoring is TypeScript. The compiler lowers to Blood. Shipped binaries contain no JavaScript engine.
+## What Artery owns
+
+| Layer | Purpose |
+|-------|---------|
+| Runtime | Blood execution |
+| Packages | cache, queue, auth, ai, etc. |
+| ORM | Database |
+| HTTP | Controllers, routes |
+
+## DX
+
+Users write TypeScript. They import from `@aether/*`. The compiler lowers to Artery.
+
+```ts
+import { define, ok } from "@aether/core";
+
+export const ShippingRule = define.rule({
+  owner: "commerce",
+  intent: "Free shipping at threshold.",
+  run(subtotal: number) {
+    return ok(subtotal >= 100 ? 0 : 10);
+  },
+});
+```
+
+Compiles to:
+
+```blood
+fn shipping_rule(subtotal: i32) -> artery.Result<i32> {
+    if subtotal >= 100 { artery.ok(0) } else { artery.ok(10) }
+}
+```
+
+## Re-exports
+
+Aether re-exports Artery packages as TypeScript types:
+
+| Aether | Artery |
+|--------|--------|
+| `@aether/cache` | `artery.cache` |
+| `@aether/queue` | `artery.queue` |
+| `@aether/ai` | `artery.ai` |
+| `@aether/auth` | `artery.login` |
+| `@aether/telescope` | `artery.telescope` |
+
+Users never write Blood. They write TypeScript. Aether handles the rest.
