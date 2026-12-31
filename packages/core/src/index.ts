@@ -5,8 +5,6 @@
 
 /**
  * Result type for operations that can fail.
- * @template T - Success value type.
- * @template E - Error type.
  */
 export type Result<T, E = string> =
   | { ok: true; value: T }
@@ -14,8 +12,6 @@ export type Result<T, E = string> =
 
 /**
  * Create a success result.
- * @param value - The success value.
- * @returns Ok result.
  */
 export function ok<T>(value: T): Result<T, never> {
   return { ok: true, value };
@@ -23,8 +19,6 @@ export function ok<T>(value: T): Result<T, never> {
 
 /**
  * Create an error result.
- * @param error - The error value.
- * @returns Err result.
  */
 export function err<E>(error: E): Result<never, E> {
   return { ok: false, error };
@@ -34,7 +28,7 @@ export function err<E>(error: E): Result<never, E> {
  * Schema node for server-driven UI.
  */
 export interface SchemaNode {
-  /** Node type (column, row, text, button, etc.). */
+  /** Node type. */
   type: string;
   /** Node props. */
   props?: Record<string, unknown>;
@@ -43,71 +37,71 @@ export interface SchemaNode {
 }
 
 /**
+ * Page definition.
+ */
+export interface PageDefinition<T = unknown> {
+  route: string;
+  intent: string;
+  view: (state: T) => SchemaNode;
+}
+
+/**
+ * Rule definition.
+ */
+export interface RuleDefinition<T = unknown, R = unknown> {
+  owner: string;
+  intent: string;
+  run: (input: T) => Result<R>;
+}
+
+/**
+ * Query definition.
+ */
+export interface QueryDefinition<T = unknown> {
+  owner: string;
+  intent: string;
+  run: () => T;
+}
+
+/**
+ * Widget definition.
+ */
+export interface WidgetDefinition<T = unknown> {
+  owner: string;
+  intent: string;
+  view: (props: T) => SchemaNode;
+}
+
+/**
+ * App definition.
+ */
+export interface AppDefinition {
+  name: string;
+  packages: string[];
+  targets: string[];
+}
+
+/**
  * Define surface for authoring.
  */
 export const define = {
-  /**
-   * Define a business rule.
-   * @param config - Rule configuration.
-   * @returns Rule definition.
-   */
-  rule<T, R>(config: {
-    owner: string;
-    intent: string;
-    run: (input: T) => Result<R>;
-  }) {
+  rule<T, R>(config: RuleDefinition<T, R>): RuleDefinition<T, R> {
     return config;
   },
 
-  /**
-   * Define a page.
-   * @param config - Page configuration.
-   * @returns Page definition.
-   */
-  page<T>(config: {
-    route: string;
-    intent: string;
-    view: (state: T) => SchemaNode;
-  }) {
+  page<T>(config: PageDefinition<T>): PageDefinition<T> {
     return config;
   },
 
-  /**
-   * Define a query.
-   * @param config - Query configuration.
-   * @returns Query definition.
-   */
-  query<T>(config: {
-    owner: string;
-    intent: string;
-    run: () => T;
-  }) {
+  query<T>(config: QueryDefinition<T>): QueryDefinition<T> {
     return config;
   },
 
-  /**
-   * Define a widget.
-   * @param config - Widget configuration.
-   * @returns Widget definition.
-   */
-  widget<T>(config: {
-    owner: string;
-    intent: string;
-    view: (props: T) => SchemaNode;
-  }) {
+  widget<T>(config: WidgetDefinition<T>): WidgetDefinition<T> {
     return config;
   },
 
-  /**
-   * Define an app.
-   * @param config - App configuration.
-   * @returns App definition.
-   */
-  app(config: {
-    name: string;
-    packages: string[];
-    targets: string[];
-  }) {
+  app(config: AppDefinition): AppDefinition {
     return config;
   },
 };
