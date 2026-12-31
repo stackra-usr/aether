@@ -2,7 +2,7 @@
  * Aether file contract:
  * Purpose: `workerTestDatabase(env)`, the Postgres a `worker` tier test runs against: the direct URL (migrations, roles
  *          and fixtures) and the pooled URL the Worker's Hyperdrive binding reaches (a pgbouncer in transaction mode
- *          standing in for Hyperdrive). From `STACKRA_WORKER_TEST_DATABASE_URL` and `STACKRA_WORKER_TEST_POOLED_URL`;
+ *          standing in for Hyperdrive). From `AETHER_WORKER_TEST_DATABASE_URL` and `AETHER_WORKER_TEST_POOLED_URL`;
  *          the pooled URL falls back to the direct one (no pool), and both fall back to the testbed's
  *          `TESTBED_POSTGRES_HOST` (`postgres` user, trust auth). `undefined` when none is set, so a test skips with
  *          its reason instead of failing on a machine with no database.
@@ -19,7 +19,7 @@ import type { WorkerTestDatabase } from "../types/worker-test-database.type.ts";
  * @param env - the process environment (default `process.env`).
  * @example
  * const database = workerTestDatabase();
- * if (database === undefined) it.skip("no Postgres for the worker tier (set STACKRA_WORKER_TEST_DATABASE_URL)", () => {});
+ * if (database === undefined) it.skip("no Postgres for the worker tier (set AETHER_WORKER_TEST_DATABASE_URL)", () => {});
  */
 export function workerTestDatabase(
   env: Readonly<Record<string, string | undefined>> = process.env,

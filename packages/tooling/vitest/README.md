@@ -47,10 +47,10 @@ answers the floor of one package. A member that cannot meet its floor lowers one
 `vitest.config.ts` with the reason (`withCoverage(config, { thresholds: { branches: 75 } })`). `pnpm test:coverage`
 runs the gate over packages and services; `pnpm verify:box` and `aether check --with-tests` run it.
 
-The base preset sets `pool: "forks"`, `maxWorkers` at half the CPUs (`STACKRA_TEST_MAX_WORKERS` overrides it),
+The base preset sets `pool: "forks"`, `maxWorkers` at half the CPUs (`AETHER_TEST_MAX_WORKERS` overrides it),
 `testTimeout` 30 s and `hookTimeout` 60 s, because service tests boot a PGlite (3 to 4 s of CPU each). `intTier` keeps
 `fileParallelism: false`. `loadTier` runs one file and one test at a time with no retry and a two-hour timeout, since
-each `.load.test.ts` soaks its subject under k6 for as long as `STACKRA_LOAD_DURATION` says.
+each `.load.test.ts` soaks its subject under k6 for as long as `AETHER_LOAD_DURATION` says.
 
 The `.` entry adds the role presets, one per member role (they are what `aether gen` writes into each member's
 `.aether/vitest.config.ts`):
@@ -99,7 +99,7 @@ every Workers member), so the workerd binary is the one wrangler locks and this 
 ```ts
 import { workerHarnessFromBuild, workerTestDatabase } from "@aether/vitest-config/worker";
 
-const database = workerTestDatabase(); // STACKRA_WORKER_TEST_DATABASE_URL / _POOLED_URL, else TESTBED_POSTGRES_HOST
+const database = workerTestDatabase(); // AETHER_WORKER_TEST_DATABASE_URL / _POOLED_URL, else TESTBED_POSTGRES_HOST
 const worker = await workerHarnessFromBuild({ root: process.cwd(), database: database?.pooled });
 await worker.fetch("/readyz"); // a standard Response
 await worker.scheduled("* * * * *"); // { outcome: "ok", noRetry: false }

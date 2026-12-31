@@ -12,4 +12,4 @@ Shared tooling packages for the Aether monorepo.
 
 A workspace extends exactly one role preset and adds no options of its own.
 
-These packages were adapted from the Stackra tooling set and renamed for Aether.
+Internal tooling packages for the Aether monorepo.

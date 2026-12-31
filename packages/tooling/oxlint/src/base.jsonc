@@ -108,7 +108,7 @@
     // A flag is a release switch, never a commercial right (ADR 0213 decision 7).
     "feature-flags/no-plan-targeting": "error",
     // House rules (g@aether/coding-standard): every rule the plugin registers, all at error. Keep this list equal
-    // to STACKRA_PLUGIN.rules; presets.test.ts checks it.
+    // to AETHER_PLUGIN.rules; presets.test.ts checks it.
     // Every AWS SDK client is built with awsClientOptions, so its calls are bounded (ADR 0260 amendment 2026-12-09,
     // decision O6, STA-3923); packages only, by the override below.
     "aether/aws-client-options": "error",

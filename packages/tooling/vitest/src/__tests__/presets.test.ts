@@ -33,11 +33,11 @@ describe("@aether/vitest-config", () => {
     expect(HOOK_TIMEOUT_MS).toBeGreaterThanOrEqual(TEST_TIMEOUT_MS);
   });
 
-  it("caps workers at half the CPUs unless STACKRA_TEST_MAX_WORKERS says otherwise", () => {
+  it("caps workers at half the CPUs unless AETHER_TEST_MAX_WORKERS says otherwise", () => {
     expect(testMaxWorkers({})).toBe(Math.max(1, Math.floor(availableParallelism() / 2)));
-    expect(testMaxWorkers({ STACKRA_TEST_MAX_WORKERS: "3" })).toBe(3);
-    expect(testMaxWorkers({ STACKRA_TEST_MAX_WORKERS: "0" })).toBe(testMaxWorkers({}));
-    expect(testMaxWorkers({ STACKRA_TEST_MAX_WORKERS: "many" })).toBe(testMaxWorkers({}));
+    expect(testMaxWorkers({ AETHER_TEST_MAX_WORKERS: "3" })).toBe(3);
+    expect(testMaxWorkers({ AETHER_TEST_MAX_WORKERS: "0" })).toBe(testMaxWorkers({}));
+    expect(testMaxWorkers({ AETHER_TEST_MAX_WORKERS: "many" })).toBe(testMaxWorkers({}));
   });
 
   it("decorators preset adds the legacy decorator transform without metadata or setup files", () => {

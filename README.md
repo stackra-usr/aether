@@ -53,4 +53,4 @@ Early design. Authoring grammar, architecture, and server-driven UI model are lo
 
 ## Related
 
-- Starter: [stackra-usr/aether-starter](https://github.com/stackra-usr/aether-starter)
+- Starter: [aether-usr/aether-starter](https://github.com/stackra-usr/aether-starter)

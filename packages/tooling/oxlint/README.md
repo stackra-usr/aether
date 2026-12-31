@@ -98,7 +98,7 @@ relative `.ts` paths; a `#...` subpath import would not resolve outside a bundle
 | `src/plugins/aether.mjs`       | `developer/coding-standard/src/core/constants/aether-plugin.constant.ts`      | `g@aether/coding-standard`    | all 17 `aether/*` rules, at `error` |
 | `src/plugins/feature-flags.mjs` | `state/feature-flags/src/lint/constants/feature-flags-lint-plugin.constant.ts` | `g@aether/feature-flags/lint` | `feature-flags/no-plan-targeting`    |
 
-`presets.test.ts` checks that `base.jsonc` turns on every rule `STACKRA_PLUGIN` registers. A new rule in
+`presets.test.ts` checks that `base.jsonc` turns on every rule `AETHER_PLUGIN` registers. A new rule in
 `g@aether/coding-standard` is added to `base.jsonc` in the same change.
 
 `g@aether/coding-standard` and `g@aether/feature-flags` are peer dependencies, so a repository outside this one

@@ -46,8 +46,8 @@ describe("workerTestDatabase", () => {
   it("reads the direct and pooled URLs", () => {
     expect(
       workerTestDatabase({
-        STACKRA_WORKER_TEST_DATABASE_URL: "postgres://postgres@localhost:5432/app",
-        STACKRA_WORKER_TEST_POOLED_URL: "postgres://postgres@localhost:6432/app",
+        AETHER_WORKER_TEST_DATABASE_URL: "postgres://postgres@localhost:5432/app",
+        AETHER_WORKER_TEST_POOLED_URL: "postgres://postgres@localhost:6432/app",
       }),
     ).toEqual({
       direct: "postgres://postgres@localhost:5432/app",

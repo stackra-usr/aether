@@ -4,7 +4,7 @@
   "private": true,
   "description": "TypeScript framework that compiles to Blood. Fully server-driven UI.",
   "license": "MIT",
-  "author": "stackra-usr",
+  "author": "Aether",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/stackra-usr/aether.git"

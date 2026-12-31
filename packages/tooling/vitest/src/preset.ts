@@ -3,7 +3,7 @@
  * Purpose: the base vitest preset every workspace extends. Globals on (describe/it/expect without imports),
  *          `passWithNoTests` OFF so an empty suite is a finding, not a pass, and the v8 coverage provider.
  *          Service tests boot PGlite, so it sets the `forks` pool, `maxWorkers` at half the CPUs (override with
- *          `STACKRA_TEST_MAX_WORKERS`), `testTimeout` 30 s and `hookTimeout` 60 s; the int tier keeps its own
+ *          `AETHER_TEST_MAX_WORKERS`), `testTimeout` 30 s and `hookTimeout` 60 s; the int tier keeps its own
  *          `fileParallelism: false`.
  *          The coverage thresholds themselves live in the repo root `vitest.shared.ts` (`withCoverage`), so one
  *          place owns the gate. Resolution prefers the `g@aether/source` export condition (ADR 0025), so a test reads a
