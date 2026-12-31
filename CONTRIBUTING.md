@@ -1,19 +1,21 @@
 # Contributing
 
-Thank you for considering a contribution to Aether.
+## Setup
 
-## Current status
+```bash
+pnpm install
+pnpm typecheck
+```
 
-This repository is in the design phase. Implementation has not started. Contributions to documentation, design discussion, and examples are welcome.
+## Pull requests
 
-## Process
+1. Fork the repo
+2. Create a branch
+3. Make your changes
+4. Open a pull request
 
-1. Open an issue describing the change.
-2. Fork the repository.
-3. Create a branch.
-4. Make your changes.
-5. Open a pull request.
+## Code style
 
-## Code of conduct
-
-Please read [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
+- TypeScript only
+- `define.*` for all units of behavior
+- No product logic in hosts

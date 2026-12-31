@@ -1,63 +1,61 @@
-# Authoring grammar
+# Authoring
 
-One shape for every primitive. Plain TypeScript. No decorators. No required classes.
+Every unit of behavior is a `define.*` call.
 
-## Form
+## Rules
 
 ```ts
-import { define, ok, type I32, type Result } from "@aether/core";
+import { define, ok } from "@aether/core";
 
 export const ShippingRule = define.rule({
   owner: "commerce",
-  status: "stable",
-  intent: "Free shipping at or above the threshold; otherwise the flat fee.",
-
-  run(subtotalCents: I32, threshold: I32, fee: I32): Result<I32, never> {
-    return ok((subtotalCents >= threshold ? 0 : fee) as I32);
+  intent: "Free shipping at or above the threshold.",
+  run(subtotalCents: number, threshold: number, fee: number) {
+    return ok(subtotalCents >= threshold ? 0 : fee);
   },
 });
 ```
+
+## Pages
+
+```ts
+import { define } from "@aether/core";
+
+export const QuotePage = define.page({
+  route: "/quote",
+  intent: "Show a shipping quote.",
+  view() {
+    return {
+      type: "column",
+      children: [
+        { type: "text", props: { value: "Shipping" } },
+        { type: "text-input", props: { name: "subtotal" } },
+        { type: "button", props: { label: "Get quote" } },
+      ],
+    };
+  },
+});
+```
+
+## Queries
 
 ```ts
 export const QuoteQuery = define.query({
   owner: "commerce",
-  status: "stable",
-  intent: "Cart total: quantity × unit price − voucher + shipping.",
-  route: "/v1/quote/{quantity}/{voucherCents}",
-
-  handle(quantity: I32, voucherCents: I32, threshold: I32, fee: I32): Result<I32, never> {
-    const net = Math.max(0, quantity * unitPriceCents - voucherCents) as I32;
-    const shipping = ShippingRule.run(net, threshold, fee);
-    return shipping.ok ? ok((net + shipping.value) as I32) : shipping;
+  intent: "Compute a shipping quote.",
+  run(subtotalCents: number) {
+    return ok({ fee: 500 });
   },
 });
 ```
 
-## Surface
+## Result
 
 ```ts
-define.rule({ ... run() })
-define.query({ ... handle() })
-define.action({ ... effects, handle() })
-define.job({ ... schedule, run() })
-define.workflow({ ... steps() })
-define.listener({ ... on, handle() })
-define.page({ ... view() })
-define.view({ ... })
-define.schema({ ... })
-define.policy({ ... check() })
+type Result<T, E = never> =
+  | { ok: true; value: T }
+  | { ok: false; error: E };
+
+const ok = <T>(value: T): Result<T, never> => ({ ok: true, value });
+const err = <E>(error: E): Result<never, E> => ({ ok: false, error });
 ```
-
-## Rules
-
-1. Metadata is data (`owner`, `status`, `intent`, `route`, `effects`).
-2. One function per declaration (`run` or `handle`).
-3. Always return `Result<T, E>`.
-4. Use branded numbers (`I32`, `I64`, `F64`). No raw `number`.
-5. Effects are declared, never discovered.
-
-## Why this form
-
-- Human-readable: looks like normal TypeScript.
-- AI-native: one regular shape. Agents rarely invent invalid structure.
-- Lowerable: direct map to Blood functions, `Result`, and `needs` clauses.

@@ -1,9 +1,5 @@
-# Security Policy
+# Security
 
-## Supported versions
+Report vulnerabilities to the maintainers.
 
-This project is currently in design. No security fixes are being issued yet.
-
-## Reporting a vulnerability
-
-Please open a private security advisory or contact the repository owner directly. Do not open a public issue for security reports.
+Do not open public issues for security problems.
